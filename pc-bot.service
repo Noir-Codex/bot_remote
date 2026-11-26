@@ -1,0 +1,14 @@
+[Unit]
+Description=Telegram bot for Wake-on-LAN
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/bot_remote
+ExecStart=/home/pi/bot_remote/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
